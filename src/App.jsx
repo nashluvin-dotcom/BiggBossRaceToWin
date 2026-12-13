@@ -1,7 +1,8 @@
-import React, { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Trophy, Users, Gamepad2, Crown, Play, ArrowLeft,
-  Zap, CheckCircle2, Timer, Flag, Wifi, Target
+  Zap, CheckCircle2, Timer, Flag, Wifi, Target,
+  ShieldCheck, Lock, Smartphone
 } from "lucide-react";
 import "./App.css";
 
@@ -23,6 +24,26 @@ const makeTarget = () => ({
   id: Math.random()
 });
 
+function getDeviceId() {
+  const key = "race_to_win_device_id";
+
+  try {
+    let id = localStorage.getItem(key);
+
+    if (!id) {
+      id = window.crypto?.randomUUID
+        ? window.crypto.randomUUID()
+        : "device_" + Date.now() + "_" + Math.random().toString(36).slice(2);
+
+      localStorage.setItem(key, id);
+    }
+
+    return id;
+  } catch {
+    return "device_" + Date.now() + "_" + Math.random().toString(36).slice(2);
+  }
+}
+
 export default function App() {
   const [competition, setCompetition] = useState("BIGG BOSS");
   const [screen, setScreen] = useState("dashboard");
@@ -37,11 +58,22 @@ export default function App() {
   const [target, setTarget] = useState(null);
   const [eventText, setEventText] = useState("GET READY FOR THE RACE!");
 
+  // Payment states
+  const [deviceId, setDeviceId] = useState("");
+  const [isUnlocked, setIsUnlocked] = useState(false);
+  const [checkingUnlock, setCheckingUnlock] = useState(true);
+  const [paymentPhone, setPaymentPhone] = useState("");
+  const [paymentBusy, setPaymentBusy] = useState(false);
+  const [paymentError, setPaymentError] = useState("");
+  const [paymentMessage, setPaymentMessage] = useState("");
+  const [pendingOrderId, setPendingOrderId] = useState("");
+  const bootStarted = useRef(false);
+
   const selectedContestant = ROSTER.find(c => c.id === selected);
   const rivals = ROSTER.filter(c => c.id !== selected);
   const joinedCount = Math.min(5, Math.ceil((10 - joiningSeconds) / 2));
 
-  function createRace() {
+  const createRace = useCallback(() => {
     if (!selected) {
       alert("Please select your favourite contestant!");
       return;
@@ -57,6 +89,169 @@ export default function App() {
     setPhase("joining");
     setEventText("WAITING FOR OTHER PLAYERS...");
     setScreen("arena");
+  }, [selected]);
+
+  const verifyPayment = useCallback(async (orderId, id) => {
+    setPaymentBusy(true);
+    setPaymentError("");
+    setPaymentMessage("VERIFYING YOUR PAYMENT...");
+
+    try {
+      const response = await fetch("/api/verify-payment", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ orderId, deviceId: id })
+      });
+
+      const result = await response.json();
+
+      if (response.ok && result.unlocked === true) {
+        setIsUnlocked(true);
+        setPendingOrderId("");
+        setPaymentMessage("PAYMENT VERIFIED! YOUR GAME IS UNLOCKED.");
+
+        window.history.replaceState(
+          {},
+          document.title,
+          window.location.pathname + window.location.hash
+        );
+
+        createRace();
+        return true;
+      }
+
+      setPendingOrderId(orderId);
+      setScreen("payment");
+      setPaymentMessage(
+        result.message || "Payment is not confirmed yet. Please try again."
+      );
+      return false;
+
+    } catch {
+      setPendingOrderId(orderId);
+      setScreen("payment");
+      setPaymentError("Could not verify payment. Please try again.");
+      return false;
+
+    } finally {
+      setPaymentBusy(false);
+    }
+  }, [createRace]);
+
+  // Check existing unlock or verify Cashfree redirect.
+  useEffect(() => {
+    if (bootStarted.current) return;
+    bootStarted.current = true;
+
+    async function initializePayment() {
+      const id = getDeviceId();
+      setDeviceId(id);
+
+      const params = new URLSearchParams(window.location.search);
+      const orderId = params.get("order_id");
+
+      try {
+        if (orderId) {
+          await verifyPayment(orderId, id);
+          return;
+        }
+
+        const response = await fetch("/api/check-unlock", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ deviceId: id })
+        });
+
+        const result = await response.json();
+
+        if (response.ok && result.unlocked === true) {
+          setIsUnlocked(true);
+        }
+
+      } catch (error) {
+        console.error("Unlock check failed:", error);
+      } finally {
+        setCheckingUnlock(false);
+      }
+    }
+
+    initializePayment();
+  }, [verifyPayment]);
+
+  function handleCreateRace() {
+    if (!competition.trim() || !selected) return;
+
+    if (isUnlocked) {
+      createRace();
+    } else {
+      setPaymentError("");
+      setPaymentMessage("");
+      setScreen("payment");
+    }
+  }
+
+  async function handlePayment() {
+    setPaymentError("");
+    setPaymentMessage("");
+
+    if (!/^[6-9]\d{9}$/.test(paymentPhone)) {
+      setPaymentError("Enter a valid 10-digit Indian mobile number.");
+      return;
+    }
+
+    if (!deviceId) {
+      setPaymentError("Device verification is still loading. Try again.");
+      return;
+    }
+
+    if (!window.Cashfree) {
+      setPaymentError("Payment service is unavailable. Refresh and try again.");
+      return;
+    }
+
+    setPaymentBusy(true);
+
+    try {
+      const response = await fetch("/api/create-order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          deviceId,
+          phone: paymentPhone
+        })
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || "Could not create payment.");
+      }
+
+      if (result.unlocked === true) {
+        setIsUnlocked(true);
+        setPaymentMessage("YOUR GAME IS ALREADY UNLOCKED!");
+        createRace();
+        return;
+      }
+
+      if (!result.payment_session_id) {
+        throw new Error("Payment session was not received.");
+      }
+
+      const cashfree = window.Cashfree({ mode: "sandbox" });
+
+      await cashfree.checkout({
+        paymentSessionId: result.payment_session_id,
+        redirectTarget: "_self"
+      });
+
+    } catch (error) {
+      setPaymentError(
+        error.message || "Payment could not be started. Please try again."
+      );
+    } finally {
+      setPaymentBusy(false);
+    }
   }
 
   // 10-second simulated player joining lobby.
@@ -156,13 +351,18 @@ export default function App() {
   useEffect(() => {
     if (phase !== "racing" || winner) return;
 
-    setTarget(makeTarget());
+    const initialTimer = setTimeout(() => {
+      setTarget(makeTarget());
+    }, 0);
 
     const timer = setInterval(() => {
       setTarget(current => current || makeTarget());
     }, 1500);
 
-    return () => clearInterval(timer);
+    return () => {
+      clearTimeout(initialTimer);
+      clearInterval(timer);
+    };
   }, [phase, winner]);
 
   function hitTarget() {
@@ -290,14 +490,111 @@ export default function App() {
 
           <button
             className="create-btn"
-            disabled={!competition.trim() || !selected}
-            onClick={createRace}
+            disabled={!competition.trim() || !selected || checkingUnlock}
+            onClick={handleCreateRace}
           >
-            <Play fill="currentColor" /> CREATE RACE ARENA
+            <Play fill="currentColor" />
+            {checkingUnlock ? "CHECKING ACCESS..." : isUnlocked ? "CREATE RACE ARENA" : "UNLOCK & CREATE RACE"}
           </button>
 
           <footer>RACE TO WIN © 2026 • PLAY TO BECOME CHAMPION</footer>
         </main>
+
+      ) : screen === "payment" ? (
+        <main className="container payment-screen">
+          <button
+            className="back-btn payment-back"
+            onClick={() => {
+              setScreen("dashboard");
+              setPaymentError("");
+              setPaymentMessage("");
+            }}
+          >
+            <ArrowLeft /> BACK TO GALLERY
+          </button>
+
+          <section className="payment-panel">
+            <div className="payment-icon">
+              <Trophy size={42} />
+            </div>
+
+            <div className="hero-label">
+              <Lock size={15} /> PREMIUM ACCESS
+            </div>
+
+            <h1>UNLOCK YOUR<br /><span>RACE ARENA</span></h1>
+
+            <div className="payment-offer">
+              <div className="payment-price">₹5</div>
+              <h2>UNLIMITED GAMES!</h2>
+              <p>One-Time Payment • Play Unlimited Races</p>
+            </div>
+
+            <div className="payment-benefits">
+              <div><CheckCircle2 /> Pay just once</div>
+              <div><CheckCircle2 /> Unlimited future races</div>
+              <div><CheckCircle2 /> No subscription or monthly fee</div>
+            </div>
+
+            <div className="payment-form">
+              <label htmlFor="payment-phone">
+                <Smartphone size={17} /> YOUR MOBILE NUMBER
+              </label>
+
+              <input
+                id="payment-phone"
+                className="payment-input"
+                type="tel"
+                inputMode="numeric"
+                maxLength={10}
+                value={paymentPhone}
+                onChange={e => setPaymentPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
+                placeholder="Enter 10-digit mobile number"
+              />
+
+              <button
+                className="create-btn payment-btn"
+                disabled={paymentBusy || checkingUnlock}
+                onClick={handlePayment}
+              >
+                {paymentBusy ? "PLEASE WAIT..." : "PAY ₹5 & UNLOCK"}
+              </button>
+            </div>
+
+            {paymentError && (
+              <div className="payment-error">{paymentError}</div>
+            )}
+
+            {paymentMessage && (
+              <div className="payment-message">{paymentMessage}</div>
+            )}
+
+            {pendingOrderId && (
+              <button
+                className="back-btn payment-retry"
+                disabled={paymentBusy}
+                onClick={() => verifyPayment(pendingOrderId, deviceId)}
+              >
+                <CheckCircle2 /> CHECK PAYMENT AGAIN
+              </button>
+            )}
+
+            <div className="payment-security">
+              <ShieldCheck size={19} />
+              <span>Payment is verified securely before unlocking your game.</span>
+            </div>
+
+            <p className="payment-note">
+              One payment unlocks unlimited races on this browser/device.
+              Clearing browser data or switching browsers may require payment again.
+            </p>
+
+            <p className="payment-test-note">
+              TEST MODE: Cashfree Sandbox payment. No real money is charged.
+            </p>
+          </section>
+        </main>
+
       ) : (
         <main className="container arena">
           <button className="back-btn" onClick={backToDashboard}>

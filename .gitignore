@@ -23,3 +23,17 @@ dist-ssr
 *.sln
 *.sw?
 src/App_backup_before_gallery.css
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Local backups
+backups/
+src/App_before_payment.js
+
+# Local environment files
+.env
+.env.*
+!.env.example
