@@ -1197,7 +1197,7 @@ export default function App() {
 
             <button className="game-option premium" onClick={() => handleSelectGame("wheel")}>
               <div className="game-option-icon"><Zap size={34} /></div>
-              <span className="game-tag">₹5 UNLOCK</span>
+              <span className="game-tag">{isUnlocked ? "PREMIUM UNLOCKED" : "₹5 UNLOCK"}</span>
               <h2>LUCKY WHEEL</h2>
               <p>Spin the wheel and battle for the winning position.</p>
               <strong>{isUnlocked ? "PLAY NOW" : "UNLOCK PREMIUM"} <Play size={16} /></strong>
@@ -1205,14 +1205,14 @@ export default function App() {
 
             <button className="game-option premium" onClick={() => handleSelectGame("dartboard")}>
               <div className="game-option-icon"><Target size={34} /></div>
-              <span className="game-tag">₹5 UNLOCK</span>
+              <span className="game-tag">{isUnlocked ? "PREMIUM UNLOCKED" : "₹5 UNLOCK"}</span>
               <h2>{selectedGame === "dartboard" ? "MYSTERY BOX BATTLE" : "PREMIUM BATTLE"}</h2>
               <p>Hit the target and compete to become the champion.</p>
               <strong>{isUnlocked ? "PLAY NOW" : "UNLOCK PREMIUM"} <Play size={16} /></strong>
             </button>
             <button className="game-option premium" onClick={() => handleSelectGame("bombpass")}>
               <div className="game-option-icon"><Bomb size={34} /></div>
-              <span className="game-tag">₹5 UNLOCK</span>
+              <span className="game-tag">{isUnlocked ? "PREMIUM UNLOCKED" : "₹5 UNLOCK"}</span>
               <h2>BOMB PASS BATTLE</h2>
               <p>Pass the ticking bomb before time runs out!</p>
               <strong>{isUnlocked ? "PLAY NOW" : "UNLOCK PREMIUM"} <Play size={16} /></strong>
@@ -1220,7 +1220,7 @@ export default function App() {
 
             <button className="game-option premium" onClick={() => handleSelectGame("tugwar")}>
               <div className="game-option-icon"><Users size={34} /></div>
-              <span className="game-tag">₹5 UNLOCK</span>
+              <span className="game-tag">{isUnlocked ? "PREMIUM UNLOCKED" : "₹5 UNLOCK"}</span>
               <h2>TUG OF WAR</h2>
               <p>Pull the rope and defeat five computer opponents!</p>
               <strong>{isUnlocked ? "PLAY NOW" : "UNLOCK PREMIUM"} <Play size={16} /></strong>
