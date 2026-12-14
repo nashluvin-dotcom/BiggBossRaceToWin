@@ -37,3 +37,5 @@ src/App_before_payment.js
 .env
 .env.*
 !.env.example
+.vercel
+.env*

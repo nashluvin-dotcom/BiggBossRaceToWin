@@ -66,7 +66,7 @@ export default async function handler(req, res) {
       return res.status(200).json({ unlocked: true });
     }
 
-    const base = 'https://sandbox.cashfree.com/pg/orders/';
+    const base = 'https://api.cashfree.com/pg/orders/';
 
     const orderResponse = await fetch(
       base + encodeURIComponent(orderId),
