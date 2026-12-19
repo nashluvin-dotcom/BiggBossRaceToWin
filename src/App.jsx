@@ -5,6 +5,9 @@ import {
   ShieldCheck, Lock, Smartphone
 } from "lucide-react";
 import "./App.css";
+import LavaFloorSurvival from "./LavaFloorSurvival";
+import BoxingBattle from "./BoxingBattle.jsx";
+import LudoBattle from "./LudoBattle.jsx";
 
 function shuffleContestants(list) {
   const items = [...list];
@@ -273,6 +276,7 @@ export default function App() {
   }, [competitions]);
 
   const [screen, setScreen] = useState("games");
+  const [activeTab, setActiveTab] = useState("home");
   const [selectedGame, setSelectedGame] = useState("race");
   const [activeWheel, setActiveWheel] = useState(competitionRoster);
   const [wheelRotation, setWheelRotation] = useState(0);
@@ -507,6 +511,12 @@ export default function App() {
       } else if (game === "tugwar") {
         resetTugWar();
         setScreen("tugwar");
+      } else if (game === "boxing") {
+        setScreen("boxing");
+      } else if (game === "lava") {
+        setScreen("lava");
+      } else if (game === "ludo") {
+        setScreen("ludo");
       }
       return;
     }
@@ -1071,6 +1081,17 @@ export default function App() {
 
       {screen === "games" ? (
         <main className="container games-screen">
+          <section className={`premium-unlock-banner ${isUnlocked ? "unlocked" : ""}`}>
+            <div className="premium-unlock-top">
+              <span>👑 {isUnlocked ? "PREMIUM UNLOCKED" : "ONE-TIME PREMIUM UNLOCK"}</span>
+              <strong>{isUnlocked ? "UNLOCKED" : "ONLY ₹5"}</strong>
+            </div>
+            <h2>{isUnlocked ? "ALL PREMIUM GAMES UNLOCKED!" : "PAY ₹5 ONCE — UNLOCK ALL PREMIUM GAMES"}</h2>
+            <p>{isUnlocked ? "Enjoy all premium games on this browser/device." : "One-time payment for all premium games. No monthly or recurring charges."}</p>
+          </section>
+
+          {activeTab === "home" && (
+          <>
           <section className="hero">
             <div className="hero-label">
               <Trophy size={15} /> CHOOSE YOUR GAME
@@ -1080,6 +1101,74 @@ export default function App() {
             <div className="hero-trophy"><Gamepad2 size={90} /></div>
           </section>
 
+          <section className="game-menu-grid">
+            <button className="game-option free" onClick={() => handleSelectGame("race")}>
+              <div className="game-option-icon"><Flag size={34} /></div>
+              <span className="game-tag">FREE</span>
+              <h2>MAIN RACE</h2>
+              <p>Race against all contestants and choose your champion.</p>
+              <strong>PLAY FOR FREE <Play size={16} /></strong>
+            </button>
+
+            <button className="game-option premium" onClick={() => handleSelectGame("wheel")}>
+              <div className="game-option-icon"><Zap size={34} /></div>
+              <span className="game-tag">{isUnlocked ? "PREMIUM UNLOCKED" : "₹5 UNLOCK"}</span>
+              <h2>LUCKY WHEEL</h2>
+              <p>Spin the wheel and battle for the winning position.</p>
+              <strong>{isUnlocked ? "PLAY NOW" : "UNLOCK PREMIUM"} <Play size={16} /></strong>
+            </button>
+
+            <button className="game-option premium" onClick={() => handleSelectGame("dartboard")}>
+              <div className="game-option-icon"><Target size={34} /></div>
+              <span className="game-tag">{isUnlocked ? "PREMIUM UNLOCKED" : "₹5 UNLOCK"}</span>
+              <h2>{selectedGame === "dartboard" ? "MYSTERY BOX BATTLE" : "PREMIUM BATTLE"}</h2>
+              <p>Hit the target and compete to become the champion.</p>
+              <strong>{isUnlocked ? "PLAY NOW" : "UNLOCK PREMIUM"} <Play size={16} /></strong>
+            </button>
+            <button className="game-option premium" onClick={() => handleSelectGame("bombpass")}>
+              <div className="game-option-icon"><Bomb size={34} /></div>
+              <span className="game-tag">{isUnlocked ? "PREMIUM UNLOCKED" : "₹5 UNLOCK"}</span>
+              <h2>BOMB PASS BATTLE</h2>
+              <p>Pass the ticking bomb before time runs out!</p>
+              <strong>{isUnlocked ? "PLAY NOW" : "UNLOCK PREMIUM"} <Play size={16} /></strong>
+            </button>
+
+            <button className="game-option premium" onClick={() => handleSelectGame("tugwar")}>
+              <div className="game-option-icon"><Users size={34} /></div>
+              <span className="game-tag">{isUnlocked ? "PREMIUM UNLOCKED" : "₹5 UNLOCK"}</span>
+              <h2>TUG OF WAR</h2>
+              <p>Pull the rope and defeat five computer opponents!</p>
+              <strong>{isUnlocked ? "PLAY NOW" : "UNLOCK PREMIUM"} <Play size={16} /></strong>
+            </button>
+
+            <button className="game-option premium" onClick={() => handleSelectGame("boxing")}>
+              <div className="game-option-icon">🥊</div>
+              <span className="game-tag">{isUnlocked ? "PREMIUM UNLOCKED" : "₹5 UNLOCK"}</span>
+              <h2>BOXING BATTLE</h2>
+              <p>Fight a computer-controlled opponent in the boxing ring!</p>
+              <strong>{isUnlocked ? "PLAY NOW" : "UNLOCK PREMIUM"} <Play size={16} /></strong>
+            </button>
+
+            <button className="game-option premium" onClick={() => handleSelectGame("ludo")}>
+              <div className="game-option-icon">🎲</div>
+              <span className="game-tag">{isUnlocked ? "PREMIUM UNLOCKED" : "₹5 UNLOCK"}</span>
+              <h2>LUDO BATTLE</h2>
+              <p>Choose your champion and defeat three computer opponents!</p>
+              <strong>{isUnlocked ? "PLAY NOW" : "UNLOCK PREMIUM"} <Play size={16} /></strong>
+            </button>
+
+            <button className="game-option premium" onClick={() => handleSelectGame("lava")}>
+              <div className="game-option-icon">🌋</div>
+              <span className="game-tag">{isUnlocked ? "PREMIUM UNLOCKED" : "₹5 UNLOCK"}</span>
+              <h2>LAVA FLOOR SURVIVAL</h2>
+              <p>Jump across collapsing platforms and escape the rising lava!</p>
+              <strong>{isUnlocked ? "PLAY NOW" : "UNLOCK PREMIUM"} <Play size={16} /></strong>
+            </button>
+          </section>
+          </>
+          )}
+
+          {activeTab === "competition" && (
           <section className="competition-arena-panel">
             <div className="competition-arena-heading">
               <h2>🏆 ALL INDIA COMPETITION ARENA</h2>
@@ -1147,7 +1236,11 @@ export default function App() {
               + CREATE YOUR OWN COMPETITION
             </button>
           </section>
+          )}
 
+          {activeTab === "contestant" && (
+          <details className="contestant-manager" open>
+            <summary>👤 MANAGE CONTESTANTS <span>ADD PHOTOS • DELETE PLAYERS</span></summary>
                       <div style={{ marginTop: 20, padding: 16, border: "1px solid #39445a", borderRadius: 14, background: "#101827" }}>
               <h3 style={{ color: "#efc45d" }}>👤 ADD YOUR OWN CONTESTANT</h3>
               <p style={{ color: "#aab5c7", fontSize: 13 }}>
@@ -1186,51 +1279,54 @@ export default function App() {
                 ))}
               </div>
             </div>
-          <section className="game-menu-grid">
-            <button className="game-option free" onClick={() => handleSelectGame("race")}>
-              <div className="game-option-icon"><Flag size={34} /></div>
-              <span className="game-tag">FREE</span>
-              <h2>MAIN RACE</h2>
-              <p>Race against all contestants and choose your champion.</p>
-              <strong>PLAY FOR FREE <Play size={16} /></strong>
-            </button>
 
-            <button className="game-option premium" onClick={() => handleSelectGame("wheel")}>
-              <div className="game-option-icon"><Zap size={34} /></div>
-              <span className="game-tag">{isUnlocked ? "PREMIUM UNLOCKED" : "₹5 UNLOCK"}</span>
-              <h2>LUCKY WHEEL</h2>
-              <p>Spin the wheel and battle for the winning position.</p>
-              <strong>{isUnlocked ? "PLAY NOW" : "UNLOCK PREMIUM"} <Play size={16} /></strong>
-            </button>
+          </details>
+          )}
 
-            <button className="game-option premium" onClick={() => handleSelectGame("dartboard")}>
-              <div className="game-option-icon"><Target size={34} /></div>
-              <span className="game-tag">{isUnlocked ? "PREMIUM UNLOCKED" : "₹5 UNLOCK"}</span>
-              <h2>{selectedGame === "dartboard" ? "MYSTERY BOX BATTLE" : "PREMIUM BATTLE"}</h2>
-              <p>Hit the target and compete to become the champion.</p>
-              <strong>{isUnlocked ? "PLAY NOW" : "UNLOCK PREMIUM"} <Play size={16} /></strong>
-            </button>
-            <button className="game-option premium" onClick={() => handleSelectGame("bombpass")}>
-              <div className="game-option-icon"><Bomb size={34} /></div>
-              <span className="game-tag">{isUnlocked ? "PREMIUM UNLOCKED" : "₹5 UNLOCK"}</span>
-              <h2>BOMB PASS BATTLE</h2>
-              <p>Pass the ticking bomb before time runs out!</p>
-              <strong>{isUnlocked ? "PLAY NOW" : "UNLOCK PREMIUM"} <Play size={16} /></strong>
-            </button>
+          {activeTab === "profile" && (
+            <section className="panel profile-panel">
+              <div className="section-title">
+                <Smartphone />
+                <div>
+                  <h3>MY PROFILE</h3>
+                  <small>YOUR DEVICE & PREMIUM STATUS</small>
+                </div>
+              </div>
+              <div className="profile-status">
+                <strong>PREMIUM STATUS</strong>
+                <span>{checkingUnlock ? "CHECKING..." : isUnlocked ? "UNLOCKED" : "NOT UNLOCKED"}</span>
+              </div>
+              <p>₹5 one-time payment unlocks unlimited premium games on this browser/device.</p>
+              <div className="profile-device">
+                <strong>DEVICE ID</strong>
+                <small>{deviceId || "Loading device ID..."}</small>
+              </div>
+            </section>
+          )}
 
-            <button className="game-option premium" onClick={() => handleSelectGame("tugwar")}>
-              <div className="game-option-icon"><Users size={34} /></div>
-              <span className="game-tag">{isUnlocked ? "PREMIUM UNLOCKED" : "₹5 UNLOCK"}</span>
-              <h2>TUG OF WAR</h2>
-              <p>Pull the rope and defeat five computer opponents!</p>
-              <strong>{isUnlocked ? "PLAY NOW" : "UNLOCK PREMIUM"} <Play size={16} /></strong>
-            </button>
-          </section>
+          {activeTab === "home" && (
+            <>
+              <p className="games-unlock-note">
+                One-time ₹5 payment unlocks all premium games on this browser.
+              </p>
+              <footer>RACE TO WIN © 2026 • PLAY TO BECOME CHAMPION</footer>
+            </>
+          )}
 
-          <p className="games-unlock-note">
-            One-time ₹5 payment unlocks all premium games on this browser.
-          </p>
-          <footer>RACE TO WIN © 2026 • PLAY TO BECOME CHAMPION</footer>
+          <nav className="app-bottom-nav">
+            <button className={activeTab === "home" ? "active" : ""} onClick={() => setActiveTab("home")}>
+              <Gamepad2 size={20} /><span>Home</span>
+            </button>
+            <button className={activeTab === "competition" ? "active" : ""} onClick={() => setActiveTab("competition")}>
+              <Trophy size={20} /><span>Competition</span>
+            </button>
+            <button className={activeTab === "contestant" ? "active" : ""} onClick={() => setActiveTab("contestant")}>
+              <Users size={20} /><span>Contestant</span>
+            </button>
+            <button className={activeTab === "profile" ? "active" : ""} onClick={() => setActiveTab("profile")}>
+              <Smartphone size={20} /><span>Profile</span>
+            </button>
+          </nav>
         </main>
 
       ) : screen === "dashboard" ? (
@@ -1852,6 +1948,26 @@ export default function App() {
           )}
         </main>
 
+      ) : screen === "boxing" ? (
+        <BoxingBattle
+          roster={competitionRoster}
+          contestantPhoto={contestantPhoto}
+          onBack={() => setScreen("games")}
+        />
+
+      ) : screen === "lava" ? (
+        <LavaFloorSurvival
+          roster={competitionRoster}
+          contestantPhoto={contestantPhoto}
+          onBack={() => setScreen("games")}
+        />
+
+      ) : screen === "ludo" ? (
+        <LudoBattle
+          roster={competitionRoster}
+          contestantPhoto={contestantPhoto}
+          onBack={() => setScreen("games")}
+        />
       ) : screen === "premium" ? (
         <main className="container">
           <button className="back-btn" onClick={() => setScreen("games")}>

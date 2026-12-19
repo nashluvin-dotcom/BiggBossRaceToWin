@@ -8,7 +8,9 @@ export default defineConfig([
   globalIgnores([
     'dist',
     'src/App_before_payment.js',
-    'api/verify-payment_before_fix.js'
+    'api/verify-payment_before_fix.js',
+    '**/*_backup_*.jsx',
+    '**/*_before_*.jsx'
   ]),
   {
     files: ['src/**/*.{js,jsx}'],
