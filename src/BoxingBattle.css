@@ -1,0 +1,76 @@
+.boxing-screen { padding-bottom: 35px; }
+.boxing-heading { text-align:center; padding:24px 10px; }
+.boxing-heading h1 { font-size:clamp(32px,8vw,52px); font-weight:1000; margin:12px 0 5px; color:#fff; }
+.boxing-heading h1 span { color:#f0bd4d; }
+.boxing-heading p { color:#aab4c6; font-size:12px; letter-spacing:1px; }
+.boxing-select { padding:20px; }
+.boxing-select h2 { color:#f0bd4d; text-align:center; }
+.boxing-select>p { text-align:center; color:#aab4c6; font-size:13px; }
+.boxing-select-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:20px 0; }
+.boxing-select-card { min-width:0; padding:8px 5px; border:2px solid #34445e; border-radius:12px; background:#111d30; color:white; display:flex; flex-direction:column; align-items:center; gap:6px; }
+.boxing-select-card.chosen { border-color:#f0bd4d; background:#382b17; box-shadow:0 0 16px #f0bd4d55; }
+.boxing-select-card img { width:100%; height:100px; object-fit:cover; border-radius:8px; }
+.boxing-select-card strong { font-size:13px; }
+.boxing-select-card span { color:#f0bd4d; font-size:10px; font-weight:900; }
+.boxing-start { display:flex; justify-content:center; align-items:center; gap:8px; width:100%; border:0; border-radius:12px; padding:15px; color:#16120a; background:linear-gradient(110deg,#f6d36d,#d99728); font-weight:1000; font-size:15px; }
+.boxing-start:disabled { opacity:.5; }
+.boxing-warning { color:#ff9d9d!important; }
+.boxing-scoreboard { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:8px; background:#111c2d; border:1px solid #35435b; border-radius:14px; padding:12px 8px; }
+.boxing-fighter-info { display:flex; align-items:center; gap:7px; min-width:0; }
+.boxing-fighter-info img { width:48px; height:55px; object-fit:cover; border-radius:8px; border:2px solid #39bfff; }
+.boxing-fighter-info div { min-width:0; display:flex; flex-direction:column; }
+.boxing-fighter-info span { color:#39bfff; font-size:9px; font-weight:900; }
+.boxing-fighter-info strong { color:white; font-size:12px; overflow-wrap:anywhere; }
+.boxing-fighter-info.computer { justify-content:flex-end; text-align:right; }
+.boxing-fighter-info.computer img { border-color:#f0bd4d; }
+.boxing-fighter-info.computer span { color:#f0bd4d; }
+.boxing-clock { text-align:center; display:flex; flex-direction:column; align-items:center; gap:2px; }
+.boxing-clock small { color:#f0bd4d; font-size:9px; font-weight:900; }
+.boxing-clock strong { color:white; font-size:24px; font-variant-numeric:tabular-nums; }
+.boxing-clock span { color:#f0bd4d; font-weight:1000; font-size:11px; }
+.boxing-health-panel { display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:13px 0; }
+.boxing-health>div:first-child { display:flex; justify-content:space-between; color:white; font-size:11px; margin-bottom:6px; gap:4px; }
+.boxing-health-track { height:13px; background:#351d2a; border-radius:20px; overflow:hidden; border:1px solid #536078; }
+.boxing-health-fill { height:100%; border-radius:20px; transition:width .2s; }
+.player-health { background:linear-gradient(90deg,#1686e7,#45d5ff); }
+.cpu-health { background:linear-gradient(90deg,#c17a1e,#ffe078); }
+.boxing-ring { height:300px; position:relative; overflow:hidden; border:7px solid #d7a43c; border-radius:15px; background:radial-gradient(ellipse at center,#394c65 0%,#17283d 60%,#0b1422 100%); box-shadow:inset 0 0 35px #000a,0 8px 20px #0008; display:flex; align-items:center; justify-content:space-around; }
+.boxing-ring:before { content:""; position:absolute; inset:18px 8px; border:2px solid #f0bd4d88; transform:perspective(250px) rotateX(10deg); }
+.boxing-rope { position:absolute; left:0; right:0; height:3px; background:#e5e9f1aa; box-shadow:0 0 6px #fff8; }
+.rope-one { top:22%; } .rope-two { top:50%; } .rope-three { top:78%; }
+.boxing-character { position:relative; z-index:2; width:36%; display:flex; flex-direction:column; align-items:center; gap:5px; transition:transform .15s; }
+.boxing-character img { width:min(100%,125px); height:150px; object-fit:cover; border:4px solid #39bfff; border-radius:12px 12px 25px 25px; box-shadow:0 8px 20px #0009; }
+.cpu-character img { border-color:#f0bd4d; }
+.boxing-character span { font-size:34px; margin-top:-18px; filter:drop-shadow(0 3px 3px #000); }
+.boxing-character strong { color:white; background:#101b2d; padding:5px 10px; border-radius:20px; font-size:12px; }
+.boxing-character.punch { transform:translateX(15px) rotate(-5deg); }
+.boxing-character.heavy { transform:translateX(22px) scale(1.07) rotate(-8deg); }
+.cpu-character.punch { transform:translateX(-15px) rotate(5deg); }
+.cpu-character.heavy { transform:translateX(-22px) scale(1.07) rotate(8deg); }
+.cpu-character.hit { transform:translateX(15px) rotate(8deg); }
+.player-character.guarding { transform:scale(.92) translateY(5px); }
+.player-character.dodging { transform:translateY(-22px) rotate(-10deg); }
+.boxing-vs { z-index:2; color:#f0bd4d; font-size:24px; font-weight:1000; text-shadow:0 2px 8px #000; }
+.boxing-commentary { margin:12px 0; min-height:42px; border:1px solid #44546b; border-radius:10px; background:#111d30; color:#f0bd4d; font-weight:900; text-align:center; padding:12px 8px; font-size:12px; }
+.boxing-controls { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.boxing-control { border:1px solid #56637a; border-radius:12px; padding:12px 5px; display:flex; flex-direction:column; align-items:center; gap:4px; color:white; background:#17253a; font-size:23px; }
+.boxing-control strong { font-size:13px; }
+.boxing-control small { color:#b6c0d0; font-size:9px; }
+.punch-control { border-color:#269ce9; }
+.heavy-control { border-color:#d59b35; }
+.block-control { border-color:#36b9a0; }
+.dodge-control { border-color:#9874e8; }
+.boxing-control.active { background:#315a55; box-shadow:0 0 14px #43d4bd77; }
+.boxing-result-overlay { position:absolute; inset:0; z-index:5; display:grid; place-items:center; background:#050a13e8; padding:15px; }
+.boxing-result-card { width:100%; max-width:320px; text-align:center; color:white; }
+.boxing-trophy { font-size:55px; }
+.boxing-result-card h2 { color:#f0bd4d; font-size:27px; }
+.boxing-result-card p { font-size:12px; color:#c0c8d5; margin-bottom:18px; }
+.boxing-result-card .back-btn { margin-top:10px; width:100%; justify-content:center; }
+@media(max-width:380px) {
+ .boxing-select-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .boxing-character img { height:120px; }
+ .boxing-ring { height:260px; }
+ .boxing-fighter-info img { width:38px; height:45px; }
+ .boxing-clock strong { font-size:20px; }
+}

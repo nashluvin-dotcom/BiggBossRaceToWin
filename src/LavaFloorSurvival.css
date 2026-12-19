@@ -1,0 +1,113 @@
+.lava-screen { padding-bottom: 35px; }
+.lava-heading { text-align: center; margin: 22px 0; }
+.lava-heading h1 { font-size: clamp(30px, 7vw, 48px); font-weight: 950; margin: 12px 0; }
+.lava-heading h1 span { color: #ff6b24; }
+.lava-heading p { color: #aab2c2; font-size: 12px; letter-spacing: 1px; }
+.lava-select { padding: 22px; }
+.lava-select h2 { text-align: center; }
+.lava-select > p { text-align: center; color: #aab2c2; }
+.lava-select-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(95px,1fr)); gap: 10px; margin: 20px 0; }
+.lava-select-card { background: #171e2d; border: 2px solid #30394b; border-radius: 12px; padding: 8px; color: white; display: flex; flex-direction: column; align-items: center; gap: 7px; }
+.lava-select-card.chosen { border-color: #ff9b37; background: #382416; }
+.lava-select-card img { width: 65px; height: 75px; object-fit: cover; border-radius: 9px; }
+.lava-select-card strong { font-size: 12px; }
+.lava-select-card span { font-size: 9px; color: #ffbd70; }
+.lava-start { display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; padding: 15px; border: 0; border-radius: 12px; color: #160b05; background: linear-gradient(100deg,#ffb13d,#ff5722); font-weight: 950; font-size: 15px; }
+.lava-start:disabled { opacity: .5; }
+.lava-status { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin: 18px 0; }
+.lava-status div { background: #171e2d; border: 1px solid #354052; border-radius: 10px; padding: 10px 4px; text-align: center; }
+.lava-status small { display: block; font-size: 9px; color: #aab2c2; }
+.lava-status strong { display: block; font-size: 21px; color: #ffad48; margin-top: 5px; }
+.lava-message { text-align: center; color: #ffbd70; font-weight: 900; padding: 12px; }
+.lava-arena { border: 2px solid #a94a20; border-radius: 15px; padding: 10px; background: linear-gradient(#171d2c,#35170f); overflow: hidden; }
+.lava-warning { text-align: center; color: #ff9a45; font-size: 12px; font-weight: 900; padding: 8px; }
+.lava-grid { display: grid; grid-template-columns: repeat(8,minmax(0,1fr)); gap: 5px; }
+.lava-platform { aspect-ratio: 1 / 1; min-width: 0; border-radius: 7px; background: linear-gradient(145deg,#69717b,#303844); border: 1px solid #89909a; display: flex; justify-content: center; align-items: center; position: relative; }
+.lava-platform.dangerous { background: linear-gradient(#7d351b,#ed4b16); border-color: #ff9b37; }
+.lava-platform.broken { background: #170d0b; border: 1px dashed #77331c; }
+.broken-mark { color: #ff512b; font-size: 19px; font-weight: 900; }
+.lava-character { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1px; overflow: hidden; }
+.lava-character img { width: 65%; height: 65%; object-fit: cover; border-radius: 50%; border: 2px solid #ffad48; }
+.lava-character span { color: white; font-size: clamp(6px,1.6vw,10px); font-weight: 900; text-shadow: 0 1px 3px black; max-width: 100%; overflow: hidden; }
+.lava-character.human img { border-color: #42dfff; box-shadow: 0 0 9px #42dfff; }
+.lava-pit { margin-top: 9px; padding: 16px 4px; text-align: center; color: #ffd27a; font-weight: 950; letter-spacing: 2px; background: linear-gradient(90deg,#8e210e,#ff651c,#8e210e); border-radius: 8px; }
+.lava-controls { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin: 15px 0; }
+.lava-controls button { padding: 16px 3px; border: 1px solid #526078; border-radius: 11px; background: #202b3e; color: white; font-weight: 900; }
+.lava-controls .jump-button { background: linear-gradient(120deg,#ffad39,#ff5722); color: #180b04; border: 0; }
+.lava-result { margin-top: 18px; padding: 22px; text-align: center; border-radius: 15px; background: #1b2637; border: 1px solid #ff9b37; }
+.lava-trophy { color: #ffc04b; }
+.lava-result h2 { color: #ffbd70; }
+.lava-result p { color: #c2c9d5; }
+@media(max-width:420px) {
+  .lava-arena { padding: 6px; }
+  .lava-grid { gap: 3px; }
+  .lava-status strong { font-size: 17px; }
+}
+
+/* Round-based danger box effects */
+.lava-countdown strong {
+  color: #ff542b !important;
+  font-size: 27px !important;
+  animation: lavaPulse .55s infinite alternate;
+}
+
+.lava-warning-tile {
+  background: repeating-linear-gradient(
+    135deg,
+    #61220e,
+    #61220e 8px,
+    #a43a13 8px,
+    #a43a13 16px
+  ) !important;
+  border: 2px solid #ff9c36 !important;
+  box-shadow: 0 0 12px #ff542b;
+  animation: dangerFlash .5s infinite alternate;
+}
+
+.lava-erupted {
+  background: radial-gradient(circle,#fff16b,#ff6a00,#9e1600) !important;
+  border-color: #ffdc53 !important;
+}
+
+.lava-tile-count {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  color: white;
+  font-weight: 1000;
+  font-size: 17px;
+  text-shadow: 0 2px 5px black;
+  z-index: 3;
+}
+
+.lava-tile-fire {
+  position: absolute;
+  font-size: 20px;
+  z-index: 3;
+}
+
+.lava-platform .lava-character {
+  position: relative;
+  z-index: 4;
+}
+
+@keyframes dangerFlash {
+  from { filter: brightness(.8); }
+  to { filter: brightness(1.5); }
+}
+
+@keyframes lavaPulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.16); }
+}
+
+.lava-controls {
+  grid-template-columns: repeat(4,1fr) !important;
+}
+
+@media(max-width:420px) {
+  .lava-controls button {
+    font-size: 11px;
+    padding: 14px 2px;
+  }
+}
