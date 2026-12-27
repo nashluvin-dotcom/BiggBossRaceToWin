@@ -1,0 +1,837 @@
+.fighter-arena {
+  min-height: 100vh;
+  padding: 14px;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(119,75,29,.25), transparent 55%),
+    #080b12;
+  font-family: Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+.fighter-header {
+  max-width: 1150px;
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid rgba(226,180,91,.3);
+  padding: 5px 0 15px;
+  color: #e8bd69;
+}
+
+.fighter-header > div {
+  text-align: center;
+}
+
+.fighter-header span,
+.fighter-select-title > span {
+  color: #d8a94f;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.fighter-header h1 {
+  margin: 4px 0 0;
+  font-size: clamp(19px, 4vw, 30px);
+  letter-spacing: 2px;
+  color: #fff;
+  text-shadow: 0 2px 15px rgba(229,174,82,.3);
+}
+
+.fighter-back {
+  border: 1px solid #55452e;
+  border-radius: 9px;
+  padding: 10px 12px;
+  background: #151923;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 800;
+  font-size: 11px;
+}
+
+.fighter-select,
+.fighter-battle {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.fighter-select {
+  padding: 18px 0 35px;
+  text-align: center;
+}
+
+.fighter-select-title h2 {
+  margin: 9px 0;
+  font-size: clamp(24px, 5vw, 38px);
+  color: #f4d18d;
+  letter-spacing: 1px;
+}
+
+.fighter-select-title p {
+  margin: 0 0 25px;
+  color: #aeb5c4;
+  font-size: 13px;
+}
+
+.fighter-select-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 65px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+
+.fighter-choice {
+  min-width: 0;
+  padding: 20px 12px;
+  border: 1px solid rgba(216,169,79,.38);
+  border-radius: 17px;
+  background: linear-gradient(145deg, #1c2432, #10141d);
+  box-shadow: 0 12px 35px rgba(0,0,0,.3);
+}
+
+.fighter-player-label {
+  color: #55c6ff;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.cpu-choice .fighter-player-label {
+  color: #ff7777;
+}
+
+.fighter-preview {
+  width: 116px;
+  height: 116px;
+  margin: 15px auto 10px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 3px solid #d7a84e;
+  background: radial-gradient(circle, #3a4050, #121722);
+  font-size: 60px;
+  box-shadow: 0 0 25px rgba(215,168,78,.15);
+}
+
+.fighter-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fighter-choice h3 {
+  margin: 7px 0 4px;
+  font-size: clamp(16px, 3vw, 23px);
+  color: #fff;
+  overflow-wrap: anywhere;
+}
+
+.fighter-choice p {
+  margin: 0 0 14px;
+  font-size: 10px;
+  color: #c9a45e;
+  letter-spacing: 1px;
+  font-weight: 800;
+}
+
+.fighter-choice select {
+  width: 100%;
+  max-width: 260px;
+  padding: 11px 8px;
+  border-radius: 8px;
+  border: 1px solid #555c6d;
+  background: #090e17;
+  color: white;
+  font-size: 12px;
+  outline: none;
+}
+
+.fighter-versus {
+  color: #f1c36f;
+  font-size: 24px;
+  font-weight: 1000;
+  font-style: italic;
+  text-shadow: 0 0 15px rgba(255,180,55,.45);
+}
+
+.fighter-start {
+  min-height: 53px;
+  margin: 24px auto 0;
+  padding: 13px 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid #ffe1a0;
+  border-radius: 10px;
+  background: linear-gradient(110deg, #a86618, #f1c36f, #a86618);
+  color: #17100a;
+  font-size: 15px;
+  font-weight: 1000;
+  letter-spacing: 1px;
+  box-shadow: 0 8px 28px rgba(216,155,54,.2);
+}
+
+.fighter-hud {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 75px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  margin-bottom: 8px;
+  border: 1px solid #51412b;
+  border-radius: 12px;
+  background: #141923;
+}
+
+.fighter-hud-person {
+  min-width: 0;
+}
+
+.fighter-hud-person strong {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: clamp(13px, 2.5vw, 19px);
+}
+
+.fighter-hud-person small {
+  display: block;
+  margin-top: 5px;
+  color: #9ca5b5;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.fighter-hud-person.right {
+  text-align: right;
+}
+
+.fighter-health {
+  height: 13px;
+  margin-top: 7px;
+  border: 2px solid #8e7546;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #401c20;
+}
+
+.fighter-health span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #e0a12d, #ffe58a);
+  transition: width .12s linear;
+}
+
+.fighter-hud-person.right .fighter-health span {
+  margin-left: auto;
+  background: linear-gradient(90deg, #ffbd66, #e83f48);
+}
+
+.fighter-round {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.fighter-round span {
+  color: #c6a45e;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.fighter-round strong {
+  font-size: 16px;
+}
+
+.fighter-round b {
+  color: #ffe1a0;
+  font-size: 23px;
+  font-variant-numeric: tabular-nums;
+}
+
+.fighter-canvas-wrap {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border: 2px solid #947344;
+  border-radius: 12px;
+  background: #111827;
+  box-shadow: 0 15px 40px rgba(0,0,0,.4);
+}
+
+.fighter-canvas-wrap canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  touch-action: none;
+}
+
+.fighter-result {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5,8,14,.78);
+  text-align: center;
+  backdrop-filter: blur(4px);
+}
+
+.fighter-result span {
+  color: #e6bd72;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 4px;
+}
+
+.fighter-result h2 {
+  margin: 12px 0 25px;
+  font-size: clamp(35px, 8vw, 65px);
+  color: #fff1c7;
+  text-shadow: 0 0 25px #d69b3f;
+}
+
+.fighter-result button {
+  padding: 13px 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 8px;
+  background: #d9aa57;
+  color: #17100a;
+  font-weight: 900;
+}
+
+.fighter-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.fighter-movement,
+.fighter-attacks {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.fighter-controls button {
+  min-width: 49px;
+  min-height: 49px;
+  border: 1px solid #555c6c;
+  border-radius: 11px;
+  background: linear-gradient(145deg, #252e40, #111722);
+  color: white;
+  font-size: 19px;
+  font-weight: 900;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.fighter-controls button:active {
+  transform: scale(.94);
+  background: #4b5567;
+}
+
+.fighter-controls .block-control,
+.fighter-controls .punch-control,
+.fighter-controls .kick-control {
+  min-width: 67px;
+  padding: 6px 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 9px;
+  letter-spacing: .4px;
+}
+
+.fighter-controls .block-control {
+  color: #7dcaff;
+  border-color: #287bb0;
+}
+
+.fighter-controls .punch-control {
+  color: #ffdc99;
+  border-color: #a16b27;
+}
+
+.fighter-controls .kick-control {
+  color: #ff9696;
+  border-color: #a54242;
+}
+
+.fighter-controls button span {
+  font-size: 23px;
+}
+
+.fighter-controls .block-control svg {
+  width: 21px;
+  height: 21px;
+}
+
+@media (max-width: 600px) {
+  .fighter-arena {
+    padding: 9px;
+  }
+
+  .fighter-header {
+    margin-bottom: 10px;
+  }
+
+  .fighter-select {
+    padding-top: 10px;
+  }
+
+  .fighter-select-grid {
+    grid-template-columns: minmax(0, 1fr) 35px minmax(0, 1fr);
+    gap: 5px;
+  }
+
+  .fighter-choice {
+    padding: 13px 7px;
+    border-radius: 12px;
+  }
+
+  .fighter-preview {
+    width: 76px;
+    height: 76px;
+    font-size: 42px;
+  }
+
+  .fighter-choice select {
+    font-size: 10px;
+    padding: 9px 3px;
+  }
+
+  .fighter-versus {
+    font-size: 17px;
+  }
+
+  .fighter-hud {
+    grid-template-columns: minmax(0, 1fr) 47px minmax(0, 1fr);
+    gap: 6px;
+    padding: 8px;
+  }
+
+  .fighter-health {
+    height: 11px;
+  }
+
+  .fighter-controls {
+    gap: 5px;
+    padding: 9px 0;
+  }
+
+  .fighter-movement,
+  .fighter-attacks {
+    gap: 4px;
+  }
+
+  .fighter-controls button {
+    min-width: 38px;
+    min-height: 43px;
+    border-radius: 8px;
+  }
+
+  .fighter-controls .block-control,
+  .fighter-controls .punch-control,
+  .fighter-controls .kick-control {
+    min-width: 47px;
+    padding: 4px;
+    font-size: 8px;
+  }
+}
+
+/* FULL MOBILE SCREEN TOURNAMENT */
+.fighter-arena {
+  min-height: 100dvh;
+  box-sizing: border-box;
+}
+
+.fighter-arena:has(.fighter-battle),
+.fighter-arena:has(.fighter-champion) {
+  height: 100dvh;
+  min-height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: max(env(safe-area-inset-top), 6px) 8px max(env(safe-area-inset-bottom), 6px);
+}
+
+.fighter-arena:has(.fighter-battle) .fighter-header {
+  flex-shrink: 0;
+  margin-bottom: 6px;
+}
+
+.fighter-arena .fighter-battle {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow: hidden;
+}
+
+.fighter-arena .fighter-hud {
+  flex-shrink: 0;
+  margin-bottom: 0;
+  padding: 7px;
+}
+
+.fighter-arena .fighter-canvas-wrap {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.fighter-arena .fighter-canvas-wrap canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  aspect-ratio: auto;
+}
+
+.fighter-tournament-label,
+.fighter-match-footer {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fighter-arena .fighter-result {
+  max-width: 92%;
+  max-height: 90%;
+  overflow: auto;
+}
+
+.fighter-winner-photo {
+  width: clamp(70px, 16vh, 115px);
+  height: clamp(70px, 16vh, 115px);
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #e9bd50;
+}
+
+.fighter-champion {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  overflow: hidden;
+  text-align: center;
+}
+
+.fighter-trophy-icon {
+  width: clamp(42px, 9vh, 68px);
+  height: clamp(42px, 9vh, 68px);
+  color: #f3c653;
+}
+
+.fighter-champion-photo {
+  width: clamp(135px, 34vh, 235px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid #e9bd50;
+  box-shadow: 0 0 30px #e9bd5050;
+}
+
+.fighter-champion-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fighter-roster-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+  gap: 10px;
+}
+
+.fighter-roster-card {
+  min-width: 0;
+  position: relative;
+}
+
+.fighter-roster-photo {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.fighter-selection-footer {
+  padding: 12px 0 24px;
+}
+
+@media (max-width: 600px) {
+  .fighter-arena:has(.fighter-battle) .fighter-header {
+    padding: 5px 0;
+  }
+
+  .fighter-arena .fighter-hud {
+    gap: 5px;
+    padding: 6px;
+  }
+
+  .fighter-arena .fighter-battle {
+    gap: 5px;
+  }
+
+  .fighter-tournament-label,
+  .fighter-match-footer {
+    font-size: 12px;
+  }
+
+  .fighter-arena:has(.fighter-champion) .fighter-header {
+    flex-shrink: 0;
+  }
+
+  .fighter-roster-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* BATTLE ROYALE MOBILE LAYOUT */
+.fighter-arena:has(.fighter-battle) {
+  overflow: hidden;
+}
+
+.fighter-battle-royale {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.fighter-battle-royale .fighter-canvas-wrap {
+  flex: 1 1 auto;
+  min-height: 90px;
+}
+
+.fighter-status-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  flex-shrink: 0;
+  max-height: 66px;
+  overflow-y: auto;
+}
+
+.fighter-status-chip {
+  min-width: 0;
+  padding: 3px 5px;
+  border: 1px solid #424b5c;
+  border-radius: 6px;
+  background: #151d2b;
+  font-size: 9px;
+}
+
+.fighter-status-chip strong {
+  display: block;
+  overflow: hidden;
+  color: #fff;
+  font-size: 10px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.fighter-status-chip span {
+  display: block;
+  color: #c5cad5;
+  font-size: 8px;
+}
+
+.fighter-status-chip > div {
+  height: 3px;
+  margin-top: 2px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #343b49;
+}
+
+.fighter-status-chip i {
+  display: block;
+  height: 100%;
+  background: #45d483;
+}
+
+.fighter-status-chip.out {
+  opacity: .55;
+}
+
+.fighter-status-chip.out strong {
+  text-decoration: line-through;
+}
+
+.fighter-status-chip.human {
+  border-color: #55c6ff;
+}
+
+.fighter-eliminated-list {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+  overflow-x: auto;
+  padding: 3px 0;
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.fighter-eliminated-list span {
+  color: #ff9999;
+}
+
+.fighter-royale-controls {
+  flex-shrink: 0;
+  gap: 5px;
+  padding: 5px 0 max(env(safe-area-inset-bottom), 5px);
+}
+
+.fighter-royale-controls button {
+  min-height: 47px;
+}
+
+.fighter-royale-controls .fighter-movement button {
+  min-width: 45px;
+}
+
+.fighter-roster-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.fighter-roster-card {
+  padding: 5px;
+}
+
+.fighter-roster-photo {
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 9px;
+}
+
+.fighter-roster-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 600px) {
+  .fighter-roster-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .fighter-roster-photo {
+    max-height: 95px;
+  }
+
+  .fighter-royale-controls {
+    justify-content: space-between;
+    gap: 4px;
+  }
+
+  .fighter-royale-controls .fighter-attacks {
+    gap: 4px;
+  }
+
+  .fighter-royale-controls .block-control,
+  .fighter-royale-controls .punch-control,
+  .fighter-royale-controls .kick-control {
+    min-width: 53px;
+    min-height: 47px;
+    padding: 3px;
+    font-size: 8px;
+  }
+}
+
+/* MANUAL PLAYER PICK */
+.fighter-roster-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  text-align: center;
+  border: 1px solid #41495a;
+  border-radius: 11px;
+  background: #151c29;
+  color: white;
+}
+
+.fighter-roster-card.my-player {
+  border: 2px solid #f2c451;
+  box-shadow: 0 0 12px #f2c45155;
+}
+
+.fighter-roster-actions {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 4px;
+}
+
+.fighter-roster-actions button {
+  width: 100%;
+  min-height: 27px;
+  padding: 4px 2px;
+  border: 1px solid #536078;
+  border-radius: 6px;
+  background: #253247;
+  color: white;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.fighter-roster-actions button:last-child {
+  border-color: #b68a35;
+  background: #49391e;
+  color: #ffe09a;
+}
+
+.fighter-roster-actions button.player-selected {
+  background: #17613c;
+  border-color: #43d58b;
+  color: white;
+}

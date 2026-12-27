@@ -1,0 +1,564 @@
+.prison-game {
+  width: min(100%, 680px);
+  margin: 0 auto;
+  padding: 14px;
+  color: #fff;
+}
+
+.prison-heading {
+  text-align: center;
+  margin: 15px 0 20px;
+}
+
+.prison-heading span {
+  color: #e9b94c;
+  font-weight: 900;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.prison-heading h1 {
+  color: #edbd4d;
+  font-size: clamp(30px, 8vw, 46px);
+  margin: 8px 0;
+  text-shadow: 0 0 20px #c77b22;
+}
+
+.prison-heading p {
+  color: #b7c0ce;
+  font-size: 13px;
+}
+
+.prison-panel {
+  background: #151d29;
+  border: 1px solid #485568;
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.prison-panel h2 {
+  text-align: center;
+  font-size: 17px;
+}
+
+.prison-roster {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.prison-person {
+  background: #202c3c;
+  color: white;
+  border: 2px solid #39475d;
+  border-radius: 10px;
+  padding: 8px 4px;
+}
+
+.prison-person.selected {
+  border-color: #edbd4d;
+  background: #44391e;
+}
+
+.prison-person img {
+  display: block;
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 6px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.prison-person strong {
+  font-size: 13px;
+}
+
+.prison-start {
+  width: 100%;
+  min-height: 50px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #f4d16b, #df9027);
+  color: #17120a;
+  font-weight: 900;
+  font-size: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+}
+
+.prison-status {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: #172334;
+  border: 1px solid #45546a;
+  border-radius: 12px;
+  padding: 12px 4px;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.prison-status div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.prison-status span {
+  color: #aab7c8;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.prison-status strong {
+  color: #f0c45a;
+  font-size: 19px;
+}
+
+/* Pseudo-3D first-person prison scene */
+
+.prison-scene {
+  position: relative;
+  width: 100%;
+  height: clamp(270px, 72vw, 410px);
+  overflow: hidden;
+  border: 2px solid #687080;
+  border-radius: 12px;
+  background: #171b24;
+  perspective: 550px;
+  isolation: isolate;
+}
+
+.prison-ceiling {
+  position: absolute;
+  inset: 0 0 50%;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 55px, #32343b 57px 60px),
+    linear-gradient(#11151d, #41434a);
+  clip-path: polygon(0 0, 100% 0, 76% 100%, 24% 100%);
+}
+
+.prison-floor {
+  position: absolute;
+  inset: 48% 0 0;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 55px, #46434a 57px 59px),
+    repeating-linear-gradient(0deg, #33323a 0 34px, #46434a 36px 38px);
+  clip-path: polygon(24% 0, 76% 0, 100% 100%, 0 100%);
+}
+
+.prison-wall {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 35%;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 42px, #353943 44px 46px),
+    repeating-linear-gradient(90deg, #353b46 0 42px, #555b64 44px 46px);
+}
+
+.prison-wall-left {
+  left: 0;
+  clip-path: polygon(0 0, 100% 24%, 100% 76%, 0 100%);
+  background-color: #3a404b;
+}
+
+.prison-wall-right {
+  right: 0;
+  clip-path: polygon(0 24%, 100% 0, 100% 100%, 0 76%);
+  background-color: #292f3a;
+}
+
+.prison-distance {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 35%;
+  width: 35%;
+  height: 42%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background: linear-gradient(90deg, #242832, #52535a, #252934);
+  border: 4px solid #77736a;
+  box-shadow: 0 0 25px #000;
+}
+
+.prison-bars {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 13px,
+    #8e9297 14px 17px
+  );
+  opacity: .85;
+}
+
+.prison-object {
+  z-index: 2;
+  font-size: clamp(25px, 8vw, 54px);
+  filter: drop-shadow(0 5px 5px #000);
+}
+
+.prison-object.locked-door {
+  font-size: clamp(30px, 9vw, 62px);
+}
+
+.prison-view-player {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  width: 78px;
+  height: 78px;
+  border: 3px solid #e6b64b;
+  border-radius: 50%;
+  background: #111923;
+  overflow: hidden;
+  box-shadow: 0 0 22px #000;
+}
+
+.prison-view-player img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.prison-view-label {
+  position: absolute;
+  z-index: 6;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 7px 13px;
+  border-radius: 20px;
+  background: #111a27dd;
+  border: 1px solid #d8aa46;
+  color: #f4cf69;
+  font-size: 10px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.prison-guard-light {
+  position: absolute;
+  z-index: 4;
+  top: 17%;
+  left: 50%;
+  width: 65px;
+  height: 65px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: #ff3939;
+  opacity: .12;
+  filter: blur(20px);
+  pointer-events: none;
+}
+
+.prison-alert {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+  color: #ffb7a8;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.prison-alert div {
+  flex: 1;
+  height: 10px;
+  background: #343b47;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.prison-alert i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #e6bd49, #fa3939);
+  border-radius: 20px;
+  transition: width .2s;
+}
+
+.prison-alert strong {
+  min-width: 35px;
+  text-align: right;
+}
+
+.prison-message {
+  color: #f2c65d;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 900;
+  min-height: 20px;
+}
+
+.prison-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: 64px 64px;
+  gap: 9px;
+  width: min(100%, 330px);
+  margin: 18px auto;
+}
+
+.prison-controls button {
+  min-width: 0;
+  border: 2px solid #d6ae4d;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #34465d, #182333);
+  color: white;
+  font-size: 25px;
+  font-weight: 900;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  touch-action: manipulation;
+}
+
+.prison-controls button small {
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: #f4d47d;
+}
+
+.prison-controls .prison-forward {
+  grid-column: 2;
+  grid-row: 1;
+  background: linear-gradient(145deg, #b9852d, #59401b);
+}
+
+.prison-controls .prison-turn-left {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.prison-controls .prison-turn-right {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.prison-controls .prison-backward {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.prison-controls button:active {
+  transform: scale(.94);
+}
+
+.prison-result {
+  padding: 18px;
+  border: 1px solid #46556b;
+  border-radius: 14px;
+  background: #172334;
+  text-align: center;
+}
+
+.prison-result h2 {
+  color: #edbd4d;
+  font-size: 20px;
+}
+
+.prison-result p {
+  color: #c3ccd8;
+  font-size: 13px;
+}
+
+.prison-winner-photo {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto;
+  border: 3px solid #edbd4d;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.prison-winner-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.prison-secondary {
+  width: 100%;
+  margin-top: 10px;
+  min-height: 45px;
+  border: 1px solid #64748b;
+  border-radius: 10px;
+  background: #26364b;
+  color: white;
+  font-weight: 800;
+}
+
+@media (max-width: 380px) {
+  .prison-roster {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .prison-controls {
+    gap: 5px;
+  }
+
+  .prison-controls button {
+    min-height: 49px;
+  }
+}
+
+/* Prisoner identity and mission */
+.prison-prisoner-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.prison-prisoner-info img {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #edbd4d;
+}
+
+.prison-prisoner-info div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+}
+
+.prison-objective {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #c99c3e;
+  border-radius: 10px;
+  background: linear-gradient(120deg, #342b18, #172334);
+}
+
+.prison-objective strong {
+  color: #f5ca62;
+  font-size: 12px;
+}
+
+.prison-objective span {
+  color: #fff;
+  font-size: 13px;
+}
+
+/* Live mini-map */
+.prison-minimap-panel {
+  padding: 12px;
+  margin: 12px 0;
+  border: 1px solid #46556b;
+  border-radius: 12px;
+  background: #111a27;
+}
+
+.prison-minimap-heading {
+  display: flex;
+  justify-content: space-between;
+  color: #f4ca61;
+  font-size: 11px;
+  font-weight: 900;
+  margin-bottom: 9px;
+}
+
+.prison-minimap-heading span {
+  color: #aab7c8;
+  font-size: 9px;
+}
+
+.prison-minimap {
+  display: grid;
+  grid-template-columns: repeat(13, minmax(0, 1fr));
+  gap: 2px;
+  width: min(100%, 300px);
+  margin: 0 auto;
+  background: #080d14;
+  padding: 5px;
+  border-radius: 6px;
+}
+
+.prison-minimap i {
+  aspect-ratio: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(7px, 2.2vw, 12px);
+  font-style: normal;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.prison-minimap .map-wall {
+  background: #596474;
+  border: 1px solid #778397;
+}
+
+.prison-minimap .map-cell {
+  background: #202d3c;
+}
+
+.prison-map-legend {
+  text-align: center;
+  color: #c5cfdd;
+  font-size: 9px;
+  margin-top: 9px;
+}
+
+
+/* Mobile touch control fix */
+.prison-controls {
+  position: relative;
+  z-index: 50;
+  isolation: isolate;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, 72px);
+  width: min(100%, 360px);
+}
+
+.prison-controls button {
+  position: relative;
+  z-index: 51;
+  width: 100%;
+  min-height: 65px;
+  pointer-events: auto;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.prison-controls .prison-turn-left {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.prison-controls .prison-forward {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.prison-controls .prison-turn-right {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.prison-controls .prison-backward {
+  grid-column: 2;
+  grid-row: 2;
+}

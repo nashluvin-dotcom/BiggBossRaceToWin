@@ -1,0 +1,218 @@
+.maze-game {
+  width: min(100%, 650px);
+  margin: 0 auto;
+  padding: 14px;
+  color: white;
+}
+
+.maze-heading {
+  text-align: center;
+  margin: 15px 0 20px;
+}
+
+.maze-heading span {
+  color: #f2c14e;
+  font-weight: 900;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.maze-heading h1 {
+  font-size: clamp(30px, 8vw, 45px);
+  margin: 8px 0;
+  color: #f2c14e;
+  text-shadow: 0 0 18px #e99a25;
+}
+
+.maze-heading p {
+  color: #c5c8d0;
+}
+
+.maze-panel {
+  background: #151c2a;
+  border: 1px solid #3b4658;
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.maze-panel h2 {
+  text-align: center;
+  font-size: 18px;
+}
+
+.maze-roster {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.maze-person {
+  background: #202b3c;
+  border: 2px solid #39475d;
+  color: white;
+  border-radius: 10px;
+  padding: 8px 4px;
+}
+
+.maze-person.selected {
+  border-color: #f2c14e;
+  background: #44391e;
+}
+
+.maze-person img {
+  width: 65px;
+  height: 65px;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+  margin: 0 auto 6px;
+}
+
+.maze-person strong {
+  font-size: 13px;
+}
+
+.maze-start {
+  width: 100%;
+  min-height: 50px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #f5d36b, #e99a25);
+  color: #17120a;
+  font-weight: 900;
+  font-size: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.maze-status {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: #182334;
+  border: 1px solid #3b4658;
+  border-radius: 12px;
+  padding: 12px 5px;
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.maze-status div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.maze-status span {
+  color: #9eabbc;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.maze-status strong {
+  color: #f2c14e;
+  font-size: 21px;
+}
+
+.maze-status .maze-danger {
+  color: #ff5555;
+}
+
+.maze-board {
+  width: min(100%, 430px);
+  aspect-ratio: 1;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(11, 1fr);
+  background: #101a2b;
+  border: 2px solid #f2c14e;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.maze-cell {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #263c54;
+}
+
+.maze-player {
+  background: #c18a28;
+}
+
+.maze-player img {
+  width: 90%;
+  height: 90%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.maze-exit {
+  background: #145e3a;
+  font-size: clamp(10px, 3vw, 20px);
+}
+
+.maze-message {
+  text-align: center;
+  color: #f2c14e;
+  font-weight: 900;
+  margin: 15px 0;
+}
+
+.maze-controls {
+  text-align: center;
+  margin: 12px auto;
+}
+
+.maze-controls button {
+  width: 62px;
+  height: 48px;
+  margin: 4px;
+  border: 1px solid #f2c14e;
+  border-radius: 10px;
+  background: #263c54;
+  color: white;
+  font-size: 23px;
+  font-weight: 900;
+}
+
+.maze-controls small {
+  display: block;
+  margin-top: 10px;
+  color: #aeb9c8;
+  font-size: 10px;
+}
+
+.maze-result {
+  text-align: center;
+  padding: 18px;
+  background: #182334;
+  border-radius: 14px;
+}
+
+.maze-result h2 {
+  color: #f2c14e;
+}
+
+.maze-winner-photo img {
+  width: 110px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #f2c14e;
+}
+
+@media (max-width: 380px) {
+  .maze-game {
+    padding: 8px;
+  }
+
+  .maze-controls button {
+    width: 55px;
+  }
+}

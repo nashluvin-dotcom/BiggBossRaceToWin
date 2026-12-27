@@ -1,0 +1,494 @@
+.obstacle-game {
+  width: min(100%, 720px);
+  margin: 0 auto;
+  padding: 12px;
+  color: #fff;
+}
+
+.obstacle-heading {
+  position: relative;
+  text-align: center;
+  margin: 12px 0 20px;
+}
+
+.obstacle-heading > span {
+  color: #edbd4d;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.obstacle-heading h1 {
+  margin: 8px 0;
+  color: #f1c65e;
+  font-size: clamp(25px, 7vw, 39px);
+  font-weight: 1000;
+  text-shadow: 0 0 18px #bd772c;
+}
+
+.obstacle-heading p {
+  color: #aeb9ca;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.obstacle-back {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 12px;
+  margin-bottom: 15px;
+  border: 1px solid #48566a;
+  border-radius: 9px;
+  background: #172333;
+  color: #fff;
+  font-weight: 800;
+}
+
+.obstacle-panel {
+  padding: 17px;
+  background: #151e2b;
+  border: 1px solid #46556b;
+  border-radius: 17px;
+}
+
+.obstacle-panel h2 {
+  text-align: center;
+  font-size: 17px;
+}
+
+.obstacle-roster {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.obstacle-person {
+  min-width: 0;
+  padding: 9px 4px;
+  border: 2px solid #3b4a60;
+  border-radius: 12px;
+  background: #202c3d;
+  color: #fff;
+}
+
+.obstacle-person.selected {
+  border-color: #f1c65e;
+  background: #45391e;
+  box-shadow: 0 0 14px #d99b3444;
+}
+
+.obstacle-person img {
+  display: block;
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 7px;
+  object-fit: cover;
+  border-radius: 50%;
+  background: #35445a;
+}
+
+.obstacle-person strong {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+
+.obstacle-instructions {
+  padding: 14px;
+  margin: 14px 0;
+  border: 1px solid #394b63;
+  border-radius: 12px;
+  background: #101925;
+}
+
+.obstacle-instructions > strong {
+  color: #edbd4d;
+  font-size: 13px;
+}
+
+.obstacle-instructions p {
+  margin: 9px 0;
+  color: #dce4ef;
+  font-size: 13px;
+}
+
+.obstacle-start {
+  display: flex;
+  width: 100%;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 0;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #f7d66f, #dc902b);
+  color: #17120a;
+  font-size: 15px;
+  font-weight: 1000;
+  cursor: pointer;
+}
+
+.obstacle-status {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  align-items: center;
+  gap: 6px;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid #40516a;
+  border-radius: 12px;
+  background: #172333;
+}
+
+.obstacle-status > div:not(.obstacle-contestant) {
+  text-align: center;
+}
+
+.obstacle-status span {
+  display: block;
+  color: #9daec3;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.obstacle-status strong {
+  display: block;
+  color: #f2ca65;
+  font-size: 16px;
+}
+
+.obstacle-contestant {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 7px;
+}
+
+.obstacle-contestant img {
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 50%;
+  background: #35445a;
+}
+
+.obstacle-contestant strong {
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+
+.obstacle-progress {
+  height: 9px;
+  overflow: hidden;
+  margin-bottom: 12px;
+  border: 1px solid #5b6471;
+  border-radius: 20px;
+  background: #080e17;
+}
+
+.obstacle-progress > div {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #e28b2b, #ffe17c);
+  box-shadow: 0 0 12px #ffc94c;
+  transition: width .15s linear;
+}
+
+.obstacle-world {
+  position: relative;
+  height: clamp(360px, 105vw, 510px);
+  overflow: hidden;
+  border: 2px solid #5d6471;
+  border-radius: 15px;
+  background: #0c1420;
+  perspective: 600px;
+  isolation: isolate;
+}
+
+.obstacle-sky {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 37%;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 90%, #e7a64d55, transparent 45%),
+    linear-gradient(180deg, #18283c, #526276 75%, #a8794b);
+}
+
+.obstacle-horizon {
+  position: absolute;
+  right: -20%;
+  bottom: -35%;
+  left: -20%;
+  height: 80%;
+  border-radius: 50%;
+  background: #172536;
+  filter: blur(9px);
+}
+
+.obstacle-sign {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  left: 50%;
+  padding: 7px 18px;
+  transform: translateX(-50%);
+  border: 2px solid #e7bd59;
+  border-radius: 5px;
+  background: #171e2b;
+  color: #ffdb72;
+  font-size: 13px;
+  font-weight: 1000;
+  letter-spacing: 3px;
+  box-shadow: 0 0 18px #e9a63288;
+}
+
+.obstacle-track {
+  position: absolute;
+  z-index: 2;
+  inset: 25% -25% -28%;
+  overflow: hidden;
+  transform: perspective(450px) rotateX(48deg);
+  transform-origin: center top;
+  border: 3px solid #687484;
+  border-bottom: 0;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 44px, #ffffff14 45px 48px),
+    linear-gradient(90deg, #202b3a, #3c4858 48%, #202b3a);
+  box-shadow: inset 0 0 40px #000b;
+}
+
+.obstacle-lane-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: repeating-linear-gradient(
+    to bottom,
+    #f0d28b 0 35px,
+    transparent 35px 70px
+  );
+  opacity: .8;
+}
+
+.obstacle-lane-line.left {
+  left: 33.33%;
+}
+
+.obstacle-lane-line.right {
+  left: 66.66%;
+}
+
+.obstacle-object {
+  position: absolute;
+  z-index: 4;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: #111b2a;
+  border: 2px solid #e5b94e;
+  box-shadow: 0 0 17px #f1bd4c77;
+  font-size: 29px;
+  transform-origin: center;
+}
+
+.obstacle-object.hammer {
+  border-color: #e98c3c;
+  animation: obstacle-hammer-swing .65s ease-in-out infinite alternate;
+}
+
+.obstacle-object.barrier {
+  background: #35261b;
+}
+
+@keyframes obstacle-hammer-swing {
+  from { rotate: -24deg; }
+  to { rotate: 24deg; }
+}
+
+.obstacle-runner {
+  position: absolute;
+  z-index: 8;
+  bottom: 10%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 76px;
+  transform: translateX(-50%) rotateX(-48deg);
+  transition: left .14s ease;
+}
+
+.obstacle-runner img {
+  width: 66px;
+  height: 66px;
+  object-fit: cover;
+  border: 3px solid #f4ce68;
+  border-radius: 50%;
+  background: #28374a;
+  box-shadow: 0 0 18px #f5c64e99;
+  animation: obstacle-running .35s ease-in-out infinite alternate;
+}
+
+.obstacle-runner span {
+  padding: 3px 8px;
+  margin-top: 4px;
+  border-radius: 6px;
+  background: #101723eF;
+  color: #ffe18a;
+  font-size: 10px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.obstacle-runner.jumping {
+  bottom: 27%;
+}
+
+.obstacle-runner.jumping img {
+  animation: obstacle-jump .35s ease-in-out infinite alternate;
+}
+
+.runner-shadow {
+  position: absolute;
+  bottom: 20px;
+  width: 42px;
+  height: 10px;
+  border-radius: 50%;
+  background: #0009;
+  filter: blur(4px);
+}
+
+@keyframes obstacle-running {
+  from { translate: -2px 0; }
+  to { translate: 2px -5px; }
+}
+
+@keyframes obstacle-jump {
+  from { translate: 0 0; }
+  to { translate: 0 -18px; }
+}
+
+.obstacle-world-message {
+  position: absolute;
+  z-index: 10;
+  right: 8px;
+  bottom: 8px;
+  left: 8px;
+  padding: 9px;
+  border: 1px solid #b88d40;
+  border-radius: 8px;
+  background: #101723df;
+  color: #ffe18a;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.obstacle-controls {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 14px 0 8px;
+}
+
+.obstacle-controls button {
+  min-height: 67px;
+  border: 2px solid #6a7180;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #26374c, #111c2a);
+  color: #fff;
+  font-size: 26px;
+  font-weight: 1000;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.obstacle-controls .jump-button {
+  border-color: #e8bd53;
+  background: linear-gradient(145deg, #e8bd53, #9c641e);
+  color: #17120a;
+}
+
+.obstacle-controls small {
+  display: block;
+  margin-top: 2px;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.obstacle-hint {
+  color: #aeb9c8;
+  text-align: center;
+  font-size: 11px;
+}
+
+.obstacle-result {
+  padding: 30px 18px;
+  border: 1px solid #536177;
+  border-radius: 17px;
+  background: #151e2b;
+  text-align: center;
+}
+
+.obstacle-winner-photo {
+  width: 130px;
+  height: 130px;
+  overflow: hidden;
+  margin: 0 auto 17px;
+  border: 4px solid #f0c75c;
+  border-radius: 50%;
+  box-shadow: 0 0 28px #e7ad3b77;
+}
+
+.obstacle-winner-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.obstacle-result h2 {
+  color: #f1c65e;
+  font-size: 25px;
+}
+
+.obstacle-result p {
+  color: #c4cfdd;
+  line-height: 1.6;
+}
+
+.obstacle-result .obstacle-start {
+  margin-top: 22px;
+}
+
+.obstacle-back-result {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 10px;
+  border: 1px solid #58667b;
+  border-radius: 10px;
+  background: #263449;
+  color: white;
+  font-weight: 900;
+}
+
+@media (max-width: 390px) {
+  .obstacle-game {
+    padding: 8px;
+  }
+
+  .obstacle-world {
+    height: 370px;
+  }
+
+  .obstacle-person img {
+    width: 55px;
+    height: 55px;
+  }
+}
