@@ -1,0 +1,506 @@
+.hard-race-page {
+  min-height: 100vh;
+  padding: 16px;
+  color: #fff;
+  background: radial-gradient(circle at top, #263b55, #080d18 65%);
+}
+
+.hard-race-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  max-width: 900px;
+  margin: 0 auto 20px;
+}
+
+.hard-race-header span {
+  color: #efc45d;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.hard-race-header h1 {
+  font-size: clamp(17px, 4vw, 25px);
+  margin: 4px 0;
+}
+
+.hard-race-back {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: #202c3c;
+  color: white;
+  border: 1px solid #52647b;
+  border-radius: 9px;
+  padding: 10px;
+}
+
+.hard-intro, .hard-countdown-screen {
+  text-align: center;
+  padding: 25px 10px;
+}
+
+.hard-intro > svg {
+  color: #efc45d;
+}
+
+.hard-intro h2 {
+  font-size: 25px;
+  margin: 10px 0;
+}
+
+.hard-intro p, .hard-intro strong {
+  color: #c7d2e2;
+  font-size: 13px;
+}
+
+.hard-intro strong {
+  display: block;
+  color: #efc45d;
+  margin-top: 14px;
+}
+
+.hard-contestant-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 600px;
+  margin: 0 auto 22px;
+}
+
+.hard-contestant {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 5px;
+  color: white;
+  background: #172335;
+  border: 2px solid #394a60;
+  border-radius: 12px;
+}
+
+.hard-contestant.active {
+  border-color: #efc45d;
+  background: #3b321e;
+}
+
+.hard-contestant img {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.hard-contestant strong {
+  font-size: 12px;
+}
+
+.hard-contestant svg {
+  color: #efc45d;
+}
+
+.hard-start-button, .hard-winner-panel button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 16px;
+  color: #17120a;
+  background: linear-gradient(110deg, #f6d879, #d69b32);
+  border: 0;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.hard-start-button:disabled {
+  opacity: .5;
+}
+
+.hard-countdown-screen strong {
+  display: block;
+  color: #f7d36d;
+  font-size: 110px;
+  text-shadow: 0 0 25px #d89c34;
+}
+
+.hard-countdown-screen h2 {
+  letter-spacing: 3px;
+}
+
+.hard-race-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+  max-width: 650px;
+  margin: 0 auto 15px;
+}
+
+.hard-race-stats div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 5px;
+  background: #172335;
+  border: 1px solid #3a4b60;
+  border-radius: 10px;
+}
+
+.hard-race-stats svg {
+  color: #efc45d;
+  width: 19px;
+}
+
+.hard-race-stats strong {
+  font-size: 22px;
+}
+
+.hard-race-stats small {
+  color: #aebed1;
+  font-size: 9px;
+}
+
+.hard-stadium {
+  position: relative;
+  max-width: 900px;
+  min-height: 420px;
+  margin: auto;
+  overflow: hidden;
+  border: 2px solid #65758b;
+  border-radius: 13px;
+  background-image: linear-gradient(#07101a66, #07101a99), url("/hard-race/stadium.jpg");
+  background-position: center;
+  background-size: cover;
+}
+
+.hard-stadium-title {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px;
+  background: #080e1bd9;
+  color: #f7d36d;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.hard-track {
+  position: relative;
+  padding: 10px 8px 15px;
+}
+
+.hard-finish-line {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  bottom: 15px;
+  right: 8%;
+  width: 5px;
+  color: #fff;
+  background: repeating-linear-gradient(to bottom, #fff 0 8px, #171717 8px 16px);
+  font-size: 9px;
+  font-weight: 900;
+  writing-mode: vertical-rl;
+  text-align: center;
+}
+
+.hard-lane {
+  position: relative;
+  min-height: 62px;
+  margin: 5px 0;
+  padding: 4px;
+  background: #111c2bbd;
+  border-bottom: 2px dashed #ffffff55;
+  border-radius: 6px;
+}
+
+.hard-lane-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  position: relative;
+  z-index: 3;
+}
+
+.hard-lane-label span {
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: #d5a83e;
+  color: #17120a;
+  font-weight: 900;
+}
+
+.hard-lane-label svg {
+  color: #f7d36d;
+}
+
+.hard-running-track {
+  position: relative;
+  height: 39px;
+  margin-top: 1px;
+  overflow: hidden;
+}
+
+.hard-track-stripes {
+  position: absolute;
+  inset: 18px 0 auto;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, #fff9 0 17px, transparent 17px 30px);
+}
+
+.hard-runner-gif {
+  position: absolute;
+  top: -13px;
+  width: 67px;
+  height: 67px;
+  object-fit: contain;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 3px 3px #000);
+}
+
+.hard-progress-value {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  color: #f7d36d;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.hard-tap-area {
+  max-width: 500px;
+  margin: 20px auto;
+  text-align: center;
+}
+
+.hard-tap-area p {
+  font-size: 13px;
+}
+
+.hard-tap-area p strong {
+  color: #f7d36d;
+}
+
+.hard-boost-meter {
+  height: 9px;
+  margin: 12px 0;
+  overflow: hidden;
+  background: #29364a;
+  border-radius: 20px;
+}
+
+.hard-boost-meter div {
+  height: 100%;
+  background: linear-gradient(90deg, #f1a52c, #fff09b);
+  transition: width .15s;
+}
+
+.hard-tap-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  padding: 20px;
+  color: #17120a;
+  background: linear-gradient(110deg, #ffe27b, #e79c26);
+  border: 0;
+  border-radius: 15px;
+  box-shadow: 0 5px 0 #98621b, 0 0 25px #e7a32d55;
+  font-size: 22px;
+  font-weight: 1000;
+  touch-action: manipulation;
+}
+
+.hard-tap-button:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #98621b;
+}
+
+.hard-tap-area small {
+  display: block;
+  margin-top: 12px;
+  color: #b9c7d8;
+}
+
+.hard-winner-panel {
+  max-width: 500px;
+  margin: 20px auto;
+  padding: 25px;
+  text-align: center;
+  background: linear-gradient(145deg, #493b1d, #171b27);
+  border: 2px solid #efc45d;
+  border-radius: 18px;
+}
+
+.hard-winner-panel > svg {
+  color: #f7d36d;
+}
+
+.hard-winner-panel span {
+  display: block;
+  margin-top: 10px;
+  color: #f7d36d;
+  font-weight: 900;
+}
+
+.hard-winner-panel h2 {
+  margin: 10px;
+  font-size: 35px;
+}
+
+.hard-winner-panel p {
+  color: #d9dfeb;
+  font-size: 12px;
+}
+
+.hard-winner-panel button {
+  margin-top: 18px;
+}
+
+@media (max-width: 420px) {
+  .hard-race-page {
+    padding: 10px;
+  }
+
+  .hard-contestant-grid {
+    gap: 8px;
+  }
+
+  .hard-contestant img {
+    width: 55px;
+    height: 55px;
+  }
+
+  .hard-stadium {
+    min-height: 390px;
+  }
+
+  .hard-runner-gif {
+    width: 58px;
+    height: 58px;
+  }
+}
+
+/* GRAND CHAMPION REVEAL */
+.hard-winner-panel {
+  position: relative;
+  overflow: hidden;
+  max-width: 500px;
+  margin: 24px auto;
+  padding: 30px 20px;
+  text-align: center;
+  background: radial-gradient(circle at 50% 15%, #80601e, transparent 42%), linear-gradient(145deg, #33270f, #101827 72%);
+  border: 2px solid #f7d36d;
+  border-radius: 24px;
+  box-shadow: 0 0 35px #dca72b55;
+  animation: hard-champion-enter .7s ease both;
+}
+.hard-champion-crown {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  color: #ffdc73;
+  margin-bottom: 12px;
+  animation: hard-trophy-bounce 1.4s ease-in-out infinite;
+}
+.hard-champion-crown > svg:last-child {
+  position: absolute;
+  top: -12px;
+  color: #fff0ad;
+}
+.hard-champion-label {
+  display: block;
+  color: #ffe18a;
+  font-size: 19px;
+  font-weight: 1000;
+  letter-spacing: 2px;
+  text-shadow: 0 0 15px #ffc83d;
+}
+.hard-winner-photo-wrap {
+  width: 150px;
+  height: 150px;
+  margin: 22px auto 12px;
+  padding: 5px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fff0a5, #d99b25, #fff0a5);
+  box-shadow: 0 0 30px #ffcf4d88;
+}
+.hard-winner-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 50%;
+  border: 3px solid #211a0d;
+}
+.hard-winner-panel h2 {
+  margin: 12px 0;
+  color: #fff1b9;
+  font-size: 38px;
+  font-weight: 1000;
+  text-transform: uppercase;
+  text-shadow: 0 3px 15px #f5b82d88;
+}
+.hard-champion-ribbon {
+  display: inline-block;
+  padding: 9px 14px;
+  color: #261a05;
+  background: linear-gradient(90deg, #d99b25, #fff0a5, #d99b25);
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 1000;
+}
+.hard-winner-panel p {
+  margin: 16px 0;
+  color: #ffe7a4;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+.hard-winner-panel button.hard-winner-back {
+  margin-top: 9px;
+  color: #f5d77e;
+  background: transparent;
+  border: 1px solid #a88b48;
+}
+.hard-confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hard-confetti i {
+  position: absolute;
+  top: -15px;
+  left: calc((var(--confetti-i) * 41 + 7) % 100 * 1%);
+  width: 7px;
+  height: 13px;
+  background: #f7d36d;
+  opacity: .85;
+  animation: hard-confetti-fall 2.8s linear infinite;
+  animation-delay: calc(var(--confetti-i) * -.19s);
+}
+.hard-confetti i:nth-child(3n) { background: #fff; }
+.hard-confetti i:nth-child(3n + 1) { background: #df9e2f; }
+@keyframes hard-champion-enter {
+  from { opacity: 0; transform: scale(.82) translateY(25px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes hard-trophy-bounce {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-9px) rotate(3deg); }
+}
+@keyframes hard-confetti-fall {
+  to { transform: translateY(520px) rotate(540deg); }
+}

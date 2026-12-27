@@ -2,12 +2,17 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Trophy, Users, Gamepad2, Crown, Play, ArrowLeft,
   Zap, CheckCircle2, Timer, Flag, Wifi, Target, Bomb,
-  ShieldCheck, Lock, Smartphone
+  ShieldCheck, Lock, Smartphone, Swords
 } from "lucide-react";
 import "./App.css";
 import LavaFloorSurvival from "./LavaFloorSurvival";
 import BoxingBattle from "./BoxingBattle.jsx";
 import LudoBattle from "./LudoBattle.jsx";
+import MazeEscape from "./MazeEscape.jsx";
+import PrisonEscape from "./PrisonEscape.jsx";
+import ObstacleChallenge from "./ObstacleChallenge.jsx";
+import FighterArena from "./FighterArena.jsx";
+import HardRace from "./HardRace.jsx";
 
 function shuffleContestants(list) {
   const items = [...list];
@@ -493,6 +498,11 @@ export default function App() {
   function handleSelectGame(game) {
     setSelectedGame(game);
 
+    if (game === "hardrace") {
+      setScreen("hardrace");
+      return;
+    }
+
     if (game === "race") {
       setScreen("dashboard");
       return;
@@ -513,10 +523,18 @@ export default function App() {
         setScreen("tugwar");
       } else if (game === "boxing") {
         setScreen("boxing");
+      } else if (game === "maze") {
+        setScreen("maze");
+      } else if (game === "prison") {
+        setScreen("prison");
+      } else if (game === "obstacle") {
+        setScreen("obstacle");
       } else if (game === "lava") {
         setScreen("lava");
       } else if (game === "ludo") {
         setScreen("ludo");
+      } else if (game === "fighterarena") {
+        setScreen("fighterarena");
       }
       return;
     }
@@ -1110,6 +1128,14 @@ export default function App() {
               <strong>PLAY FOR FREE <Play size={16} /></strong>
             </button>
 
+            <button className="game-option free" onClick={() => handleSelectGame("hardrace")}>
+              <div className="game-option-icon"><Zap size={34} /></div>
+              <span className="game-tag">FREE</span>
+              <h2>60-SECOND HARD MODE</h2>
+              <p>Choose your runner, tap to boost speed and win in 60 seconds!</p>
+              <strong>PLAY FOR FREE <Play size={16} /></strong>
+            </button>
+
             <button className="game-option premium" onClick={() => handleSelectGame("wheel")}>
               <div className="game-option-icon"><Zap size={34} /></div>
               <span className="game-tag">{isUnlocked ? "PREMIUM UNLOCKED" : "₹5 UNLOCK"}</span>
@@ -1149,11 +1175,43 @@ export default function App() {
               <strong>{isUnlocked ? "PLAY NOW" : "UNLOCK PREMIUM"} <Play size={16} /></strong>
             </button>
 
+            <button className="game-option premium" onClick={() => handleSelectGame("fighterarena")}>
+              <div className="game-option-icon"><Swords size={34} /></div>
+              <span className="game-tag">{isUnlocked ? "PREMIUM UNLOCKED" : "₹5 UNLOCK"}</span>
+              <h2>FIGHTER ARENA</h2>
+              <p>Choose Bigg Boss contestants or original fighters and battle!</p>
+              <strong>{isUnlocked ? "PLAY NOW" : "UNLOCK PREMIUM"} <Play size={16} /></strong>
+            </button>
+
             <button className="game-option premium" onClick={() => handleSelectGame("ludo")}>
               <div className="game-option-icon">🎲</div>
               <span className="game-tag">{isUnlocked ? "PREMIUM UNLOCKED" : "₹5 UNLOCK"}</span>
               <h2>LUDO BATTLE</h2>
               <p>Choose your champion and defeat three computer opponents!</p>
+              <strong>{isUnlocked ? "PLAY NOW" : "UNLOCK PREMIUM"} <Play size={16} /></strong>
+            </button>
+
+            <button className="game-option premium" onClick={() => handleSelectGame("maze")}>
+              <div className="game-option-icon">🧩</div>
+              <span className="game-tag">{isUnlocked ? "PREMIUM UNLOCKED" : "₹5 UNLOCK"}</span>
+              <h2>MAZE ESCAPE</h2>
+              <p>Navigate the maze, beat the clock and find your escape!</p>
+              <strong>{isUnlocked ? "PLAY NOW" : "UNLOCK PREMIUM"} <Play size={16} /></strong>
+            </button>
+
+            <button className="game-option premium" onClick={() => handleSelectGame("prison")}>
+              <div className="game-option-icon">🔒</div>
+              <span className="game-tag">{isUnlocked ? "PREMIUM UNLOCKED" : "₹5 UNLOCK"}</span>
+              <h2>PRISON ESCAPE</h2>
+              <p>Collect keys, avoid prison guards and break out!</p>
+              <strong>{isUnlocked ? "PLAY NOW" : "UNLOCK PREMIUM"} <Play size={16} /></strong>
+            </button>
+
+            <button className="game-option premium" onClick={() => handleSelectGame("obstacle")}>
+              <div className="game-option-icon">🏃</div>
+              <span className="game-tag">{isUnlocked ? "PREMIUM UNLOCKED" : "₹5 UNLOCK"}</span>
+              <h2>OBSTACLE CHALLENGE</h2>
+              <p>Run, jump and dodge swinging hammers to reach the finish!</p>
               <strong>{isUnlocked ? "PLAY NOW" : "UNLOCK PREMIUM"} <Play size={16} /></strong>
             </button>
 
@@ -1948,8 +2006,22 @@ export default function App() {
           )}
         </main>
 
+      ) : screen === "hardrace" ? (
+        <HardRace
+          roster={competitionRoster}
+          contestantPhoto={contestantPhoto}
+          onBack={() => setScreen("games")}
+        />
+
       ) : screen === "boxing" ? (
         <BoxingBattle
+          roster={competitionRoster}
+          contestantPhoto={contestantPhoto}
+          onBack={() => setScreen("games")}
+        />
+
+      ) : screen === "fighterarena" ? (
+        <FighterArena
           roster={competitionRoster}
           contestantPhoto={contestantPhoto}
           onBack={() => setScreen("games")}
@@ -1964,6 +2036,25 @@ export default function App() {
 
       ) : screen === "ludo" ? (
         <LudoBattle
+          roster={competitionRoster}
+          contestantPhoto={contestantPhoto}
+          onBack={() => setScreen("games")}
+        />
+
+      ) : screen === "maze" ? (
+        <MazeEscape
+          roster={competitionRoster}
+          contestantPhoto={contestantPhoto}
+          onBack={() => setScreen("games")}
+        />
+      ) : screen === "prison" ? (
+        <PrisonEscape
+          roster={competitionRoster}
+          contestantPhoto={contestantPhoto}
+          onBack={() => setScreen("games")}
+        />
+      ) : screen === "obstacle" ? (
+        <ObstacleChallenge
           roster={competitionRoster}
           contestantPhoto={contestantPhoto}
           onBack={() => setScreen("games")}
